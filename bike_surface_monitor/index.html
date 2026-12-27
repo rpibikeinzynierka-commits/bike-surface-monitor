@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bike Surface Monitor - przeglądanie tras rowerowych i wykrytych uszkodzeń nawierzchni.">
+    <title>Bike Surface Monitor</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">BS</div>
+            <div>
+                <h1>Bike Surface Monitor</h1>
+                <p>System monitorowania nawierzchni dróg</p>
+            </div>
+        </div>
+        <div class="header-status"><span class="status-dot"></span> Przeglądanie danych</div>
+    </header>
+
+    <main class="app">
+        <section class="toolbar">
+            <div class="select-group">
+                <label for="ride-select">Wybierz przejazd</label>
+                <select id="ride-select" disabled>
+                    <option value="">Ładowanie przejazdów...</option>
+                </select>
+            </div>
+            <div class="ride-summary" id="ride-summary">Wybierz przejazd, aby wyświetlić mapę.</div>
+        </section>
+
+        <section class="workspace">
+            <div class="map-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Mapa przejazdu</h2>
+                        <p>Niebieska linia – trasa GPS · Czerwone punkty – zdarzenia</p>
+                    </div>
+                    <button id="fit-map" class="secondary-button" type="button" disabled>Dopasuj trasę</button>
+                </div>
+                <div id="map" aria-label="Interaktywna mapa przejazdu"></div>
+                <div class="map-legend">
+                    <span><i class="legend-line"></i> Trasa GPS</span>
+                    <span><i class="legend-dot legend-event"></i> Zdarzenie</span>
+                    <span><i class="legend-dot legend-start"></i> Początek</span>
+                    <span><i class="legend-dot legend-end"></i> Koniec</span>
+                </div>
+            </div>
+
+            <aside class="sidebar">
+                <section class="events-section">
+                    <div class="section-heading compact-heading">
+                        <div>
+                            <h2>Zdarzenia</h2>
+                            <p id="events-count">Brak wybranego przejazdu</p>
+                        </div>
+                    </div>
+                    <div id="events-list" class="events-list">
+                        <div class="empty-state">Wybierz przejazd, aby zobaczyć wykryte zdarzenia.</div>
+                    </div>
+                </section>
+
+                <section class="details-section">
+                    <div class="section-heading compact-heading">
+                        <div>
+                            <h2>Szczegóły zdarzenia</h2>
+                            <p id="selected-event-label">Nie wybrano zdarzenia</p>
+                        </div>
+                    </div>
+                    <div id="event-details" class="event-details">
+                        <div class="empty-state">Kliknij czerwony znacznik na mapie lub zdarzenie na liście.</div>
+                    </div>
+                    <div id="video-container" class="video-container">
+                        <div class="video-placeholder">Nagranie pojawi się po wybraniu zdarzenia.</div>
+                    </div>
+                </section>
+            </aside>
+        </section>
+
+        <div id="app-message" class="app-message" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer>
+        Bike Surface Monitor · Dane pomiarowe prezentowane w celach analitycznych
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+</html>
